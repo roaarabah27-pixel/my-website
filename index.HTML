@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SpaceHome</title>
+
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700&family=Open+Sans:wght@400&family=Orbitron:wght@700&family=Roboto:wght@400&display=swap" rel="stylesheet">
+
+  <style>
+    /* Reset & Basic */
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body, html {
+      height: 100%;
+      font-family: 'Open Sans', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Video Background */
+    .video-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100vh;
+      overflow: hidden;
+      z-index: -2;
+    }
+
+    #bg-video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      z-index: -1;
+    }
+
+    /* Logo */
+    .logo {
+      position: fixed;
+      top: 20px;
+      left: 20px;
+      width: 120px;
+      z-index: 1001;
+    }
+
+    /* Navigation Bar */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      background: transparent;  /* شفاف */
+      padding: 20px 50px;
+      z-index: 1000;
+    }
+
+    .navbar ul {
+      list-style: none;
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      margin: 0;
+      padding: 0;
+    }
+
+    .navbar ul li a {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 400;
+      color: #ffffff;
+      text-decoration: none;
+      font-size: 18px;
+      position: relative;
+      padding: 8px 12px;
+      display: inline-block;
+      opacity: 0;
+      transform: translateY(-30px);
+      animation: slideDown 0.8s ease forwards;
+    }
+
+    /* تأخير بسيط بين الكلمات */
+    .navbar ul li:nth-child(1) a { animation-delay: 0.2s; }
+    .navbar ul li:nth-child(2) a { animation-delay: 0.4s; }
+    .navbar ul li:nth-child(3) a { animation-delay: 0.6s; }
+    .navbar ul li:nth-child(4) a { animation-delay: 0.8s; }
+
+    /* Hover Background */
+    .navbar ul li a:hover {
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 6px;
+    }
+
+    /* Underline Animation */
+    .navbar ul li a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: -3px;
+      width: 0;
+      height: 2px;
+      background: #ffffff;
+      transition: width 0.3s ease;
+    }
+
+    .navbar ul li a:hover::after {
+      width: 100%;
+    }
+
+    /* Slide Down Animation */
+    @keyframes slideDown {
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    /* Hero Section */
+    .hero-section {
+      position: relative;
+      z-index: 1;
+      max-width: 800px;
+      min-height: 100px;
+      margin: 0 auto;
+      top: 50%;
+      transform: translateY(-50%);
+      padding: 100px;
+      text-align: center;
+    }
+
+    /* Texts */
+    .title {
+      font-family: 'Orbitron', sans-serif;
+      font-weight: 700;
+      color: #FFFFFF;
+      font-size: 48px;
+      margin-top: -20px;
+      margin-bottom: 10px;
+      animation: fadeUp 1s ease forwards;
+      text-shadow: 
+        0 0 50px #ffffff,
+        0 0 80px #ffffff,
+        0 0 50px #ffffff,
+        0 0 60px #ffffff;
+    }
+
+    .tagline {
+      font-family: 'Exo 2', sans-serif;
+      font-weight: 400;
+      color: #FFFFFF;
+      font-size: 24px;
+      margin: 15px 0;
+      animation: fadeUp 1s ease 0.5s forwards;
+      opacity: 0;
+    }
+
+    .description {
+      font-family: 'Open Sans', sans-serif;
+      font-weight: 400;
+      color: #FFFFFF;
+      font-size: 16px;
+      line-height: 1.6;
+      margin: 20px 0;
+      animation: fadeUp 1s ease 1s forwards;
+      opacity: 0;
+    }
+
+    /* Buttons */
+    .buttons {
+      display: flex;
+      justify-content: center;
+      gap: 20px;
+      margin-top: 20px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      padding: 12px 25px;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+      cursor: pointer;
+      display: inline-block;
+    }
+
+    /* Primary Button */
+    .primary-btn {
+      background: #FFA64D;
+      color: #FFFFFF;
+    }
+
+    .primary-btn:hover {
+      background: #CC7A29;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+    }
+
+    .primary-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    /* Secondary Button */
+    .secondary-btn {
+      background: rgba(255,255,255,0.1);
+      color: #E0E0E0;
+      border: 1px solid rgba(255,255,255,0.6);
+    }
+
+    .secondary-btn:hover {
+      background: #FFB347;
+      color: #FFFFFF;
+      box-shadow: 0 6px 15px rgba(0,0,0,0.5);
+    }
+
+    .secondary-btn:active {
+      transform: translateY(2px);
+      box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    }
+
+    /* Animations */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(20px);}
+      100% { opacity: 1; transform: translateY(0);}
+    }
+
+    /* Responsive */
+    @media (max-width: 768px) {
+      .hero-section {
+        padding: 30px;
+        max-width: 700px;
+      }
+      .title {
+        font-size: 36px;
+      }
+      .tagline {
+        font-size: 20px;
+      }
+      .description {
+        font-size: 14px;
+      }
+      .buttons {
+        flex-direction: column;
+      }
+      .logo {
+        width: 100px;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Video Background -->
+  <div class="video-background">
+    <video autoplay muted loop id="bg-video">
+      <source src="assets/space-bg.mp4" type="video/mp4">
+      Your browser does not support HTML5 video.
+    </video>
+    <div class="overlay"></div>
+  </div>
+
+  <!-- Logo -->
+  <img src="assets/l.png" alt="Logo" class="logo">
+
+  
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <ul>
+      <li><a href="https://www.nasa.gov/reference/nasa-std-3001v1/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Crew Health</a></li>
+      <li><a href="https://www.nasa.gov/missions/station/recycling-in-space-waste-handling-in-a-microgravity-environment-challenge/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Physics</a></li>
+      <li><a href="https://www.nasa.gov/news-release/volunteer-crew-to-exit-nasas-simulated-mars-habitat-after-378-days/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">Recycling Systems</a></li>
+      <li><a href="https://www.nasa.gov/directorates/stmd/space-tech-research-grants/passive-radiation-shielding-integrating-multilayer-and-multipurpose-materials-into-space-habitat-design/?utm_source=chatgpt.com" target="_blank" rel="noopener noreferrer">NASA Habitats Updates</a></li>
+    </ul>
+  </nav>
+
+  <!-- Hero Section -->
+  <main class="hero-section">
+    <h1 class="title">SpaceHome</h1>
+    <p class="tagline">Build Your Own space home</p>
+    <p class="description">
+      This is where your journey begins. Create a one-of-a-kind home beyond Earth by choosing its exterior, customizing the layout, and adding details that reflect your unique style and futuristic vision.
+      Every step brings you closer to your dream space home — where imagination knows no limits and the design is all yours
+    </p>
+
+    <div class="buttons">
+      <a href="p2.html" class="btn primary-btn">Launch Your Habitat</a>
+      <a href="https://www.nasa.gov/mission_pages/station/research/experiments/topic/habitats.html" target="_blank" rel="noopener noreferrer" class="btn secondary-btn">NASA Habitat Gallery</a>
+    </div>
+  </main>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const buttons = document.querySelectorAll(".btn");
+      if (buttons.length > 0) {
+        buttons.forEach(btn => {
+          btn.addEventListener("mouseenter", () => {
+            btn.style.boxShadow = "0 0 20px rgba(255,166,77,0.8)";
+          });
+          btn.addEventListener("mouseleave", () => {
+            btn.style.boxShadow = "0 4px 10px rgba(0,0,0,0.3)";
+          });
+        });
+      }
+    });
+  </script>
+</body>
+</html>

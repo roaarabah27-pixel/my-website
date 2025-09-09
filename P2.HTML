@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Habitat Selector</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Open+Sans:wght@400&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .background-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(30%) blur(1px);
+      z-index: -1;
+    }
+
+    .container {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 50px;
+    }
+
+    .box {
+      width: 250px;
+      padding: 20px;
+      background-color: #333;
+      color: white;
+      text-align: center;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .box:hover {
+      background-color: #555;
+    }
+
+    .box img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .box .title {
+      font-family: 'Orbitron', Arial Black, Impact;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .box .description {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .selected {
+      background-color: #FFA64D !important;
+    }
+
+    /* الأزرار */
+    .buttons {
+      position: absolute;
+      bottom: 50px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 30px;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border: 2px solid #fff;
+      border-radius: 30px;
+      background: transparent;
+      color: #fff;
+      font-size: 16px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover:not(:disabled) {
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 10px #fff;
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+
+    /* اللوجو */
+    .logo {
+      position: absolute;
+      top: 5px;
+      left: 20px;
+      width: 120px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- فيديو الخلفية -->
+  <video class="background-video" autoplay muted loop>
+    <source src="assets/space-bg.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+  <img src="assets/l.png" alt="Logo" class="logo">
+
+  <!-- الحاوية للمستطيلات -->
+  <div class="container">
+    <div class="box" onclick="selectBox(this)">
+      <img src="assets/pp.jpeg" alt="Unity Module">
+      <div class="title">Unity</div>
+      <div class="description">Unity (Node 1) is a real cylindrical space module on the ISS at NASA, serving as a central hub for connecting other modules.</div>
+    </div>
+
+    <div class="box" onclick="selectBox(this)">
+      <img src="assets/yoro.png" alt="Cupola Module">
+      <div class="title">Cupola</div>
+      <div class="description">Cupola is a dome module on the ISS with panoramic windows for observing Earth and space.</div>
+    </div>
+
+    <div class="box" onclick="selectBox(this)">
+      <img src="assets/rryy.png" alt="BEAM Module">
+      <div class="title">BEAM</div>
+      <div class="description">(Bigelow Expandable Activity Module) is an inflatable experimental module on the ISS by NASA and Bigelow Aerospace.</div>
+    </div>
+
+    <div class="box" onclick="selectBox(this)">
+      <img src="assets/vvff.png" alt="Destiny Module">
+      <div class="title">Harmony</div>
+      <div class="description">A long gray cylinder with six side ports for connecting station modules, serving as the central unit that links different parts of the ISS</div>
+    </div>
+  </div>
+
+  <!-- الأزرار -->
+  <div class="buttons">
+    <button class="btn" id="continueBtn" disabled onclick="goNext()">Continue</button>
+    <button class="btn" onclick="undoSelection()">Undo</button>
+  </div>
+
+  <script>
+    let selectedBox = null;
+
+    function selectBox(box) {
+      const boxes = document.querySelectorAll('.box');
+      boxes.forEach(b => b.classList.remove('selected'));
+
+      box.classList.add('selected');
+      selectedBox = box;
+
+      // تفعيل زر Continue
+      document.getElementById('continueBtn').disabled = false;
+    }
+
+  
+function goNext() {
+  if (selectedBox) {
+    window.location.href = "p3.html"; // يفتح الصفحة الثالثة
+  }
+}
+
+    function undoSelection() {
+      if (selectedBox) {
+        selectedBox.classList.remove('selected');
+        selectedBox = null;
+        document.getElementById('continueBtn').disabled = true;
+      }
+    }
+  </script>
+
+</body>
+</html>

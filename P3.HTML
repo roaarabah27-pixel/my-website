@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Space Habitat Selector</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@700&family=Open+Sans:wght@400&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: 'Open Sans', Arial, Helvetica, sans-serif;
+    }
+
+    body, html {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+    }
+
+    .background-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(30%) blur(1px);
+      z-index: -1;
+    }
+
+    .container {
+      position: absolute;
+      top: 45%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 50px;
+    }
+
+    .box {
+      width: 250px;
+      padding: 20px;
+      background-color: #333;
+      color: white;
+      text-align: center;
+      border-radius: 15px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .box:hover {
+      background-color: #555;
+    }
+
+    .box img {
+      width: 130px;
+      height: 130px;
+      object-fit: contain;
+      margin-bottom: 15px;
+    }
+
+    .box .title {
+      font-family: 'Orbitron', Arial Black, Impact;
+      font-size: 22px;
+      margin-bottom: 10px;
+    }
+
+    .box .description {
+      font-size: 14px;
+      line-height: 1.4;
+    }
+
+    .selected {
+      background-color: #FFA64D !important;
+    }
+
+    /* أزرار تحت المستطيلات */
+    .buttons {
+      position: absolute;
+      top: 85%;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 30px;
+    }
+
+    .btn {
+      padding: 12px 30px;
+      border: 2px solid white;
+      border-radius: 30px;
+      background: transparent;
+      color: white;
+      font-size: 16px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .btn:hover {
+      background: rgba(255, 255, 255, 0.2);
+      box-shadow: 0 0 15px white;
+    }
+.logo {
+      position: absolute;
+      top: 5px;
+      left: 20px;
+      width: 120px;
+    }
+    .btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+      box-shadow: none;
+    }
+  </style>
+</head>
+<body>
+
+  <video class="background-video" autoplay muted loop>
+    <source src="assets/space-bg.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+  <img src="assets/l.png" alt="Logo" class="logo">
+
+  <div class="container">
+    <div class="box" onclick="selectBox(this)">
+      <img src="assets/qqqq.jpg" alt="Unity Module">
+      <div class="title">Linear</div>
+      <div class="description"> A linear layout arranges spaces in a straight line, usually along a corridor or axis.
+        It is simple, clear, and efficient, but can sometimes feel monotonous.</div>
+    </div>
+
+    <div class="box" onclick="selectBox(this)">
+      <img src="assets/yopr.png" alt="Cupola Module">
+      <div class="title">Central</div>
+      <div class="description">A central layout organizes spaces around a dominant central area or core.
+        It emphasizes balance and hierarchy, often used for gathering or shared functions.</div>
+    </div>
+
+    <div class="box" onclick="selectBox(this)">
+      <img src="assets/ibyo.png" alt="BEAM Module">
+      <div class="title">Multi-Layer</div>
+      <div class="description">A multi-layered layout distributes spaces across different levels or layers.
+        It creates complexity and depth, allowing separation of functions and flexible circulation. </div>
+    </div>
+  </div>
+
+  <!-- الأزرار -->
+  <div class="buttons">
+    <button class="btn" id="continueBtn" disabled onclick="goNext()">Continue</button>
+    <button class="btn" id="undoBtn" onclick="undoSelection()">Undo</button>
+  </div>
+
+  <script>
+    let selectedBox = null;
+
+    function selectBox(box) {
+      const boxes = document.querySelectorAll('.box');
+      boxes.forEach(b => b.classList.remove('selected'));
+
+      box.classList.add('selected');
+      selectedBox = box;
+
+      // تفعيل زر Continue بعد الاختيار
+      document.getElementById('continueBtn').disabled = false;
+    }
+
+    function undoSelection() {
+      if (selectedBox) {
+        selectedBox.classList.remove('selected');
+        selectedBox = null;
+        document.getElementById('continueBtn').disabled = true;
+      }
+    }
+
+    function goNext() {
+      if (selectedBox) {
+        window.location.href = "p4.html";
+      }
+    }
+  </script>
+
+</body>
+</html>

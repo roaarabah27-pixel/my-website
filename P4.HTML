@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Select Your Home’s Room</title>
+
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400&family=Open+Sans:wght@400&family=Montserrat:wght@700&display=swap');
+
+    body {
+      background: #111;
+      color: white;
+      font-family: 'Open Sans', sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      min-height: 100vh;
+      padding: 40px;
+      padding-top: 120px;
+    }
+
+    h1 {
+      font-family: 'Roboto', sans-serif;
+      font-weight: 400;
+      margin-bottom: 20px;
+      text-align: center;
+    }
+
+    .buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      justify-content: center;
+    }
+
+    .room-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      padding: 12px 18px;
+      border: none;
+      background: #FFA64D;
+      color: #111;
+      cursor: pointer;
+      border-radius: 6px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .room-btn:hover {
+      background: #cc7a29;
+    }
+
+    .room-btn.selected::after {
+      content: "";
+      position: absolute;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(255,255,255,0.3);
+      border-radius: 6px;
+    }
+
+    .dark-box {
+      width: 100%;
+      max-width: 700px;
+      min-height: 80px;
+      background: rgba(50, 50, 50, 0.7);
+      border-radius: 8px;
+      padding: 15px;
+      margin-bottom: 20px;
+    }
+
+    /* أزرار Confirm و Undo */
+    .top-actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      margin-bottom: 15px;
+      flex-wrap: wrap;
+    }
+
+    .confirm-btn, #continue-btn, #back-btn {
+      font-family: 'Montserrat', sans-serif;
+      font-weight: 700;
+      padding: 12px 30px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.3s ease;
+    }
+
+    .confirm-btn {
+      background: #FFA64D;
+      color: #111;
+    }
+
+    .confirm-btn:hover {
+      background: #cc7a29;
+    }
+
+    /* أزرار Back و Continue */
+    .bottom-actions {
+      display: flex;
+      gap: 15px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    #back-btn {
+      background: #FFA64D;
+      color: #111;
+    }
+
+    #back-btn:hover {
+      background: #cc7a29;
+    }
+
+    #continue-btn {
+      background: transparent;
+      color: #ffffff;
+      border: 2px solid #ffffff;
+    }
+
+    #continue-btn:disabled {
+      opacity: 0.4;
+      cursor: not-allowed;
+    }
+
+    .background-video {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(30%) blur(1px);
+      z-index: -1;
+    }
+
+    .logo {
+      position: absolute;
+      top: 5px;
+      left: 20px;
+      width: 120px;
+    }
+
+    .output-placeholder {
+      color: rgba(255, 255, 255, 0.5);
+      font-style: italic;
+      text-align: center;
+      line-height: 50px;
+    }
+  </style>
+</head>
+<body>
+  <video class="background-video" autoplay muted loop>
+    <source src="assets/space-bg.mp4" type="video/mp4">
+    Your browser does not support HTML5 video.
+  </video>
+
+  <img src="assets/l.png" alt="Logo" class="logo">
+
+  <h1>Select Your Home’s Room</h1>
+
+  <div class="buttons">
+    <button class="room-btn">Sleeping Quarters</button>
+    <button class="room-btn">Food Prep Area</button>
+    <button class="room-btn">Storage</button>
+    <button class="room-btn">Control / Communication</button>
+    <button class="room-btn">Exercise Area</button>
+    <button class="room-btn">Medical / Health Area</button>
+    <button class="room-btn">Life Support Systems</button>
+    <button class="room-btn">Waste Management</button>
+    <button class="room-btn" id="add-room">+ Add New Room</button>
+  </div>
+
+  <div class="dark-box" id="output-box">
+    <!-- Rooms selected appear here -->
+  </div>
+
+  <!-- أزرار Confirm و Undo -->
+  <div class="top-actions">
+    <button class="confirm-btn" id="confirm-btn">Confirm</button>
+    <button class="confirm-btn" id="undo-btn">Undo</button>
+  </div>
+
+  <!-- أزرار Back و Continue -->
+  <div class="bottom-actions">
+    <button class="confirm-btn" id="back-btn">Back</button>
+    <button class="confirm-btn" id="continue-btn" disabled>Continue</button>
+  </div>
+
+  <script>
+    const roomButtons = document.querySelectorAll('.room-btn');
+    const addRoomBtn = document.getElementById('add-room');
+    const confirmBtn = document.getElementById('confirm-btn');
+    const undoBtn = document.getElementById('undo-btn');
+    const backBtn = document.getElementById('back-btn');
+    const continueBtn = document.getElementById('continue-btn');
+    const outputBox = document.getElementById('output-box');
+
+    let selectedRooms = [];
+
+    // اختيار الغرف
+    roomButtons.forEach(btn => {
+      if (btn.id !== "add-room") {
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('selected');
+          const roomName = btn.textContent;
+
+          if (selectedRooms.includes(roomName)) {
+            selectedRooms = selectedRooms.filter(r => r !== roomName);
+          } else {
+            selectedRooms.push(roomName);
+          }
+        });
+      }
+    });
+
+    // إضافة غرفة جديدة
+    addRoomBtn.addEventListener('click', () => {
+      const newRoom = prompt("Enter the name of the new room:");
+      if (newRoom && newRoom.trim() !== "") {
+        const btn = document.createElement("button");
+        btn.className = "room-btn";
+        btn.textContent = newRoom;
+        document.querySelector(".buttons").insertBefore(btn, addRoomBtn);
+
+        btn.addEventListener('click', () => {
+          btn.classList.toggle('selected');
+          const roomName = btn.textContent;
+
+          if (selectedRooms.includes(roomName)) {
+            selectedRooms = selectedRooms.filter(r => r !== roomName);
+          } else {
+            selectedRooms.push(roomName);
+          }
+        });
+      }
+    });
+
+    // تحديث الصندوق
+    function updateOutput() {
+      outputBox.innerHTML = "";
+
+      if (selectedRooms.length > 0) {
+        const ul = document.createElement("ul");
+        selectedRooms.forEach(room => {
+          const li = document.createElement("li");
+          li.textContent = room;
+          ul.appendChild(li);
+        });
+        outputBox.appendChild(ul);
+      } else {
+        const p = document.createElement("p");
+        p.textContent = "No rooms selected yet";
+        p.classList.add("output-placeholder");
+        outputBox.appendChild(p);
+      }
+    }
+
+    // Confirm
+    confirmBtn.addEventListener('click', () => {
+      updateOutput();
+      continueBtn.disabled = selectedRooms.length === 0;
+    });
+
+    // Undo
+    undoBtn.addEventListener('click', () => {
+      document.querySelectorAll('.room-btn').forEach(btn => btn.classList.remove('selected'));
+      selectedRooms = [];
+      updateOutput();
+      continueBtn.disabled = true;
+    });
+
+    // Back
+    backBtn.addEventListener('click', () => {
+      window.location.href = "p3.html";
+    });
+
+    // Continue
+    continueBtn.addEventListener('click', () => {
+      if (!continueBtn.disabled) {
+        window.location.href = "p5.html";
+      }
+    });
+
+    // تحميل الصفحة لأول مرة
+    updateOutput();
+  </script>
+</body>
+</html>
